@@ -1,0 +1,3831 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    
+
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+<meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+<meta name="format-detection" content="telephone=no" />
+<meta name="zoom:lang" content="ru" />
+    <meta name="zoom:last-modified" content="Fri, 04 Dec 2026 11:16:58 GMT" />
+    <meta name="zoom:tags" content="БазыДанных, InMaterials" />
+<title>Динамика ставки RUONIA и параметров расчета | Банк России</title>
+
+
+
+    <meta property="og:image" content="/common/images/share-1.jpg" />
+
+    
+
+
+            <link rel="stylesheet" type="text/css" href="/common/libs/jquery-ui/jquery-ui.min.css?v=v478607061" media="all">
+
+            <!--[if IE 9]><link rel="stylesheet" type="text/css" href="/common/style/main-ie9.css?v=v1337212920" media="all"><![endif]-->
+
+            <!--[if gt IE 9]><!--><link rel="stylesheet" type="text/css" href="/common/style/main.min.css?v=v659153854" media="all"><!--<![endif]-->
+
+
+        <script type="text/javascript" src="/common/libs/jquery-3.7.1.min.js?v=v735956814"></script>
+
+
+
+        <script type="text/javascript" src="/common/libs/jquery-ui/jquery-ui.min.js?v=v478607061"></script>
+
+        <script type="text/javascript" src="/common/libs/jquery.inputmask.min.js?v=v478607061"></script>
+
+
+        <script type="text/javascript" src="/common/scripts/vendor.js?v=v4270970564"></script>
+
+        <script type="text/javascript" src="/common/libs/jquery.floatThead.min.js?v=v478607061"></script>
+
+
+
+
+
+
+
+
+        <script type="text/javascript" src="/common/libs/popper.js?v=v478607061"></script>
+
+        <script type="text/javascript" src="/common/libs/tippy.js?v=v478607061"></script>
+
+        <script type="text/javascript" src="/common/scripts/main.min.js?v=v1337212920"></script>
+
+
+        <script type="text/javascript" src="/common/libs/localization-ru.js?v=v712023859"></script>
+        <script type="text/javascript" src="/js/jquery.ui.autocomplete-ru.js?v=v1043438991"></script>
+
+        <script type="text/javascript" src="/js/jquery.cookie.min.js?v=v4260771145"></script>
+
+        <script type="text/javascript" src="/js/site.js?v=v2848633841"></script>
+
+
+
+
+
+<script src="/Modules/Queries/Scripts/queries-ui.js?v=v713109731" type="text/javascript"></script>
+    <script type="text/javascript">
+        $(function () {
+            var $menu = $('[data-menu]'),
+                $menuItemBtn = $menu.find('[data-menu-item-btn]'),
+                $menuShow = $('[data-menu-show],.header_burger-big'),
+                $menuClose = $('[data-menu-close]');
+            var config = $menu.data('config');
+
+            $menuShow.on('click.cms_loadwholesite mouseenter.cms_loadwholesite', function (event) {
+                loadWholeSite();
+            });
+
+            var xhr = null;
+            function loadWholeSite() {
+                if (xhr === null) {
+                    $('.menu_wrap .networks-circle').html($('.networks-circle.footer_networks').html());
+                    $('.menu_wrap .header_search').html($('.header .offsetMenu .header_search').html());
+
+                    $('[data-cms-wholesite-placeholder]').addClass('with-centered-loader').empty();
+                    xhr = $.ajax(config.url, {
+                        dataType: "html",
+                        method: "get",
+                        success: function (html) {
+                            $('[data-cms-wholesite-placeholder]').replaceWith(html);
+
+                            $menu.find('.menu_tab[data-tabs-tab]').each(function () {
+                                var tab = $(this).data('tabs-tab');
+                                $(this).toggle($menu.find('[data-tabs-content="' + tab + '"]').length != 0);
+                            });
+
+                            $menu.trigger('new-html');
+
+                            for (var i in config.catalogPath) {
+                                $menu.find('li[data-catalog-id="' + config.catalogPath[i] + '"]')
+                                    .addClass("_active");
+                                $menu.find('li[data-catalog-id="' + config.catalogPath[i] + '"]')
+                                    .closest('[data-tabs-content]')
+                                    .trigger('open-anchor');
+                            }
+
+                            $menuShow.off('click.cms_loadwholesite mouseenter.cms_loadwholesite');
+                        },
+                        error: function () {
+                            $('[data-cms-wholesite-placeholder]').removeClass('with-centered-loader')
+                                .append('<div class="menu_content offset-md-1">' +
+                                    '<span class="group-error field-validation-error">Не удалось загрузить карту сайта. <a href="#">Попробуйте еще раз.</a></span>' +
+                                    '</div>')
+                                .find('a')
+                                .on('click', function () { loadWholeSite(); });
+                        },
+                        complete: function () {
+                            xhr = null;
+                        }
+                    });
+                }
+            }
+        });
+    </script>
+
+
+<script>
+    if (window.localStorage) {
+        if (localStorage.getItem('vision-impaired'))
+            document.getElementsByTagName('html')[0].className += ' vision-impaired';
+    }
+</script>
+<script>
+    document.documentElement.style.setProperty('--scrollbar-width', '17px');
+    setTimeout(function () {
+        
+        var div = document.createElement('div');
+
+        div.style.overflowY = 'scroll';
+        div.style.width = '50px';
+        div.style.height = '50px';
+
+        
+        div.style.visibility = 'hidden';
+
+        document.body.appendChild(div);
+        var scrollWidth = Math.max(div.offsetWidth - div.clientWidth, 0.15); 
+        document.body.removeChild(div);
+        
+        document.documentElement.style.setProperty('--scrollbar-width', scrollWidth + 'px');
+    }, 0);
+</script>
+
+
+
+
+    
+</head>
+<body class="page-v3 page-v3-inside">
+
+
+<!-- Yandex.Metrika counter -->
+<script type="text/javascript" >
+    (function(m,e,t,r,i,k,a){m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};
+    m[i].l=1*new Date();
+    for (var j = 0; j < document.scripts.length; j++) {if (document.scripts[j].src === r) { return; }}
+    k=e.createElement(t),a=e.getElementsByTagName(t)[0],k.async=1,k.src=r,a.parentNode.insertBefore(k,a)})
+    (window, document, "script", "https://mc.yandex.ru/metrika/tag.js", "ym");
+
+    ym(5774506, "init", {
+        clickmap:true,
+        trackLinks:true,
+        accurateTrackBounce:true,
+        webvisor:true
+    });
+</script>
+<noscript><div><img src="https://mc.yandex.ru/watch/5774506" style="position:absolute; left:-9999px;" alt="" /></div></noscript>    
+<!-- /Yandex.Metrika counter -->
+        
+    
+
+    <div class="header-print">
+    <div class="offsetMenu">
+        <div class="header-print_inner">
+            <img class="header-print_logo" alt="cbr" src="/common/images/logo.svg">
+            <ul class="header-print_contacts">
+<li>107016, Москва, ул. Неглинная, д.&nbsp;12, к. В, Банк России</li>
+<li><nobr class="phone">8 800 300-30-00</nobr></li>
+<li>www.cbr.ru</li>
+</ul>
+
+        </div>
+    </div>
+</div>
+
+    <header class="header" id="header">
+        <div class="top-line" data-top-line="">
+            <div class="header_burger-big"></div>
+            <div class="offsetMenu">
+                <div class="col-md-23 header_margin-left">
+                    <div class="top-line_inner header_inner">
+                        
+
+<div class="row">
+    <div class="col-xl-4 col-md-6">
+        <div class="header_left pr-0">
+                <div class="header_menu" data-menu-show=""></div>
+            <a class="header_logo" href="/"></a>
+                <a class="header_search_btn d-flex d-md-none" href="#" data-search-form-show="" aria-label="Поиск по сайту"><div class="header_search_icon"></div></a>
+            <a class="d-flex d-md-none" href="#" data-tooltip="" data-tooltip-content="Версия для слабовидящих" data-tooltip-class="mobile-hide"><div class="header_visual-impaired_item"></div></a>
+        </div>
+    </div>
+    <div class="col-xl-17 col-md-13 offset-md-1 header_block">
+        <div class="d-none d-md-block">
+            <div class="header_right">
+                <div class="networks header_link header_networks"><a class="header_appeal-link" href="/contactBR/" data-tooltip="" data-tooltip-content="Обратиться в Банк России" data-tooltip-class="mobile-hide"></a></div>
+                <div class="networks header_networks header_visual-impaired header_visual-impaired_inner"><a href="#" data-tooltip="" data-tooltip-content="Версия для слабовидящих" data-tooltip-class="mobile-hide" aria-label="Версия для слабовидящих"><div class="header_visual-impaired_item"></div></a></div>
+                <div class="header_lang header_lang_inner header_networks">
+    <a href="/Localization/SwitchLanguage?url=%2Fhd_base%2Fruonia%2Fdynamics%2F%3FUniDbQuery.Posted%3DTrue%26UniDbQuery.From%3D01.01.2019%26UniDbQuery.To%3D31.12.2019&amp;from=ru-RU&amp;to=en-CB"><!--noindex-->EN<!--/noindex--></a>
+</div>
+                    <div class="header_networks header_search header_search_inner">
+                        <a class="header_search_btn" href="#" data-search-form-show="" aria-label="Поиск по сайту"><div class="header_search_icon"></div><span aria-hidden="true">Поиск по сайту</span></a>
+                    </div>
+            </div>
+        </div>
+    </div>
+</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="offsetMenu">
+            <div class="col-md-23 offset-md-1 header_margin-left">
+                <div class="header_inner">
+                    
+<div class="row">
+    <div class="col-xl-5 col-md-6">
+        <div class="header_left pr-0">
+            <div class="header_menu" data-menu-show=""></div>
+            <a class="header_logo" href="/"></a>
+            <a class="header_search_btn d-flex d-md-none" href="#" data-search-form-show="" aria-label="Поиск по сайту">
+                <div class="header_search_icon"></div>
+            </a>
+            <a class="d-flex d-md-none" href="#" data-tooltip data-tooltip-content="Версия для слабовидящих" data-tooltip-class="mobile-hide">
+                <div class="header_visual-impaired_item"></div>
+            </a>
+        </div>
+    </div>
+    <div class="col-xl-17 col-md-13 offset-md-1 header_block justify-content-end">
+        <div class="d-none d-md-block">
+            <div class="header_right">
+                <div class="networks header_link header_networks"><a class="header_appeal-link" href="/contactBR/" data-tooltip="" data-tooltip-content="Обратиться в Банк России" data-tooltip-class="mobile-hide"></a></div>
+                <div class="networks header_networks header_visual-impaired header_visual-impaired_inner">
+                    <a href="#" data-tooltip data-tooltip-content="Версия для слабовидящих" data-tooltip-class="mobile-hide" aria-label="Версия для слабовидящих">
+                        <div class="header_visual-impaired_item"></div>
+                    </a>
+                </div>
+                <div class="header_lang header_lang_inner header_networks">
+    <a href="/Localization/SwitchLanguage?url=%2Fhd_base%2Fruonia%2Fdynamics%2F%3FUniDbQuery.Posted%3DTrue%26UniDbQuery.From%3D01.01.2019%26UniDbQuery.To%3D31.12.2019&amp;from=ru-RU&amp;to=en-CB"><!--noindex-->EN<!--/noindex--></a>
+</div>
+                <div class="header_networks header_search header_search_inner">
+                    <a class="header_search_btn" href="#" data-search-form-show="" aria-label="Поиск по сайту">
+                        <div class="header_search_icon"></div><span aria-hidden="true">Поиск по сайту</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+                </div>
+            </div>
+        </div>
+    </header>
+    <form action="/search/" method="get" class="search-form" data-search-form=""
+      data-api-url="/Content/SearchSuggest/Suggest"
+      data-api-top-url="">
+    <div class="offsetMenu">
+        <div class="col-md-23 offset-md-1">
+            <div class="search-form_inner">
+                <div class="search-form_title">Что вы хотите найти?<img class="search-form_title-close" src="/common/images/icons/menu-close-dark-grey.svg"></div>
+                <div class="search-form_content">
+                    <div class="search-form_block">
+                        <div class="search-form_icon"></div>
+                        <div class="search-form_field">
+                            <input name="text" type="text" autocomplete="off" placeholder="Начните писать" data-search-form-input="" />
+                        </div>
+                    </div>
+                    <div class="search-form_clear" data-search-form-clear-btn=""><img src="/common/images/icons/menu-close-gray.svg"></div>
+                    <div class="search-form_btn">
+                        <button class="b-btn _blue" data-search-form-btn="">Искать</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</form>
+
+
+<div class="menu_wrap" data-menu="" data-config="{&quot;catalogPath&quot;:[24292,21412,16493],&quot;url&quot;:&quot;/Catalog/SiteMap/GetWholeSiteHtml?blockId=59191&quot;}">
+    <div class="offsetMenu">
+        <div class="header_menu _close menu_close d-none d-md-block" data-menu-close=""></div>
+        <div class="header_inner top-line_inner d-block d-md-none">
+            <div class="row">
+                <div class="col-xl-5 col-md-9">
+                    <div class="header_left pr-0">
+                        <div class="header_menu _close" role="button" tabindex="0" aria-label="Закрыть меню" data-menu-close=""></div>
+                        <a class="header_logo" href="/"></a>
+                        <a class="header_search_btn" href="#" data-search-form-show="data-search-form-show" aria-label="Поиск по сайту"><div class="header_search_icon"></div></a>
+                        <a href="#" data-tooltip="data-tooltip" data-tooltip-content="Версия для слабовидящих" data-tooltip-class="mobile-hide"><div class="header_visual-impaired_item"></div></a>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="menu row" data-tabs="data-tabs">
+            <div class="menu_quick col-md-7">
+                <div role="tablist" class="menu_quick_tabs">
+    <a role="tab" id="menu_tab_Activity" aria-controls="menu_content_Activity" aria-selected="true" class="menu_tab _active" href="#" data-tabs-tab="Activity">Деятельность</a>
+    <a role="tab" id="menu_tab_FinancialMarkets" aria-controls="menu_content_FinancialMarkets" aria-selected="false" class="menu_tab" href="#" data-tabs-tab="FinancialMarkets">Финансовые рынки</a>
+    <a role="tab" id="menu_tab_Documents" aria-controls="menu_content_Documents" aria-selected="false" class="menu_tab" href="#" data-tabs-tab="Documents">Документы и данные</a>
+    <a role="tab" id="menu_tab_AboutBank" aria-controls="menu_content_AboutBank" aria-selected="false" class="menu_tab" href="#" data-tabs-tab="AboutBank">О Банке России</a>
+    <a role="tab" id="menu_tab_Services" aria-controls="menu_content_Services" aria-selected="false" class="menu_tab" href="#" data-tabs-tab="Services">Сервисы</a>
+</div>
+<div class="menu_quick_links">
+    <div class="inner_links"><a href="/support_measures/" title="Меры зашиты финансового рынка" style="color:red">Меры защиты финансового рынка</a>
+  </div>
+<div class="phones"><a class="menu_phone_val" href="tel:+74993003000">
+<div class="plus">+</div>7 499 300-30-00</a><a class="menu_phone_val" href="tel:88003003000">8 800 300-30-00</a><a class="menu_phone_val" href="tel:300">300</a><span>Бесплатно для звонков с мобильных телефонов</span></div>
+<div class="inner_links">
+  <a href="/news/" title="Новости">Новости</a>
+  <a href="/rbr/" title="Решения Банка России">Решения Банка России</a>
+  <a href="/contacts/" title="Контактная информация">Контактная информация</a>
+  <a href="/sitemap" title="Карта сайта">Карта сайта</a>
+  <a href="/about/" title="О сайте">О сайте</a>
+  </div>
+<div class="networks-circle">
+  <a class="networks-circle_item _vk" href="https://vk.com/cbr_official" title="ВКонтакте"></a>
+  <a class="networks-circle_item _yt" href="https://www.youtube.com/user/BankofRussia" title="Youtube"></a>
+  <a class="networks-circle_item _tg" href="https://telegram.me/centralbank_russia" title="Telegram"></a>
+  <a class="networks-circle_item _ydzen" href="https://zen.yandex.ru/id/622372d6a565892091994ea9" title="Яндекс Дзен"></a>
+  <a class="networks-circle_item _ok" href="https://ok.ru/group/68858679787580" title="Одноклассники"></a>
+  <a class="networks-circle_item _rt" href="https://rutube.ru/channel/23873201/" title="RUTUBE"></a>
+  <a class="networks-circle_item _max" href="https://max.ru/cbr_official" title="Макс"></a>
+</div>
+</div>
+            </div>
+            <div class="d-md-none link-above">
+                <div class="header_right">
+                    <div class="header_link"><a href="/contactBR/">Обратиться в&nbsp;Банк России</a></div>
+                    <div class="header_lang">
+            <div class="header_lang_item _active"><span><!--noindex-->RU<!--/noindex--></span></div>
+            <div class="header_lang_item"><a href="/Localization/SwitchLanguage?url=%2Fhd_base%2Fruonia%2Fdynamics%2F%3FUniDbQuery.Posted%3DTrue%26UniDbQuery.From%3D01.01.2019%26UniDbQuery.To%3D31.12.2019&amp;from=ru-RU&amp;to=en-CB"><!--noindex-->EN<!--/noindex--></a></div>
+</div>
+                </div>
+<div class="header_right"><div class="header_link"><a href="/about_br/">О Банке России</a></div></div>
+<div class="header_right"><div class="header_link"><a href="/finorg/">Проверить участника финансового рынка</a></div></div>
+<div class="header_right"><div class="header_link"><a href="/PSystem/dr/">Цифровой рубль</a></div></div>
+<div class="header_right"><div class="header_link"><a href="/beware/">Осторожно: мошенники!</a></div></div>            </div>
+            <div class="menu_content_container col-md" data-cms-wholesite-placeholder="">
+            </div>
+        </div>
+    </div>
+</div>
+
+    <main id="content">
+        <div class="offsetMenu ">
+            <div class="container-fluid">
+                <div class="col-md-23 offset-md-1">
+                        <script type='application/ld+json'>{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"item":{"@id":"https://www.cbr.ru/","name":"Главная страница"}},{"@type":"ListItem","position":2,"item":{"@id":"https://www.cbr.ru/hd_base/","name":"Базы данных"}},{"@type":"ListItem","position":3,"item":{"@id":"https://www.cbr.ru/hd_base/ruonia/","name":"RUONIA"}},{"@type":"ListItem","position":4,"item":{"@id":"https://www.cbr.ru/hd_base/ruonia/dynamics/","name":"Динамика ставки RUONIA и параметров расчета"}}]}</script>
+    <div class="breadcrumbs">
+        <div class="breadcrumbs_item"><a class="breadcrumbs_home" href="/"></a></div>
+            <div class="breadcrumbs_item">
+                <a href="/hd_base/"><!--noindex-->Базы данных<!--/noindex--></a>
+            </div>
+            <div class="breadcrumbs_item">
+                <a href="/hd_base/ruonia/"><!--noindex-->RUONIA<!--/noindex--></a>
+            </div>
+    </div>
+
+                    <!--index-->
+<h1><span class="referenceable">Динамика ставки RUONIA и&#160;параметров расчета</span>
+</h1>
+                                        
+
+
+
+
+
+
+                                                                                
+
+<script type="text/javascript">
+<!--
+    var UniDbQuery_Data = {};
+// -->
+</script>
+
+        <!--noindex-->
+<div class="block-part">
+<form action="/hd_base/ruonia/dynamics/?UniDbQuery.Posted=True&amp;UniDbQuery.From=01.01.2019&amp;UniDbQuery.To=31.12.2019" data-auto-submit="true" method="get"><input id="UniDbQuery_Posted" name="UniDbQuery.Posted" type="hidden" value="True" />        <div class="block-part" id="UniDbQuery_form">
+
+
+
+
+    <div class="filters_wrapper">
+        <div class="filters">
+
+
+
+    <div class="filter" >
+            <div class="datepicker-filter" data-datepicker-period-filter
+         data-min-date="11.01.2010"
+         data-max-date="03.12.2026"
+         data-default-value-from="26.11.2026"
+         data-default-value-to="03.12.2026">
+        <input class="datepicker-filter_input-from" type="hidden" name="UniDbQuery.From" value="01.01.2019" />
+        <input class="datepicker-filter_input-to" type="hidden" name="UniDbQuery.To" value="31.12.2019" />
+        <button class="datepicker-filter_button" type="button">01.01.2019 - 31.12.2019</button>
+        <div class="datepicker-filter_modal">
+            <div class="datepicker-filter_head">
+                <div class="datepicker-filter_close"></div>
+            </div>
+            <div class="datepicker-filter_tabs">
+                <div class="datepicker-filter_tab-from"></div>&nbsp;-&nbsp;
+                <div class="datepicker-filter_tab-to"></div>
+            </div>
+            <div class="datepicker-filter_body">
+                <div class="datepicker-filter_datepicker-from datepicker-custom"></div>
+                <div class="datepicker-filter_datepicker-to datepicker-custom"></div>
+            </div>
+            <div class="datepicker-filter_footer">
+                <button class="datepicker-filter_apply-btn" type="button">Применить</button>
+            </div>
+        </div>
+    </div>
+
+    </div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+                <div class="filters_bottom">
+                    
+    <div class="b-export">
+        <a class="b-export_button" title="Экспортировать в XLSX" href="/Queries/UniDbQuery/DownloadExcel/14315?Posted=True&amp;From=01.01.2019&amp;To=31.12.2019&amp;FromDate=01%2F01%2F2019&amp;ToDate=12%2F31%2F2019&amp;backUrl=%2Fhd_base%2Fruonia%2Fdynamics%2F%3FUniDbQuery.Posted%3DTrue%26UniDbQuery.From%3D01.01.2019%26UniDbQuery.To%3D31.12.2019">XLSX</a>
+    </div>
+                </div>
+        </div>
+    </div>
+
+
+
+
+
+
+
+        </div>
+</form></div>        <!--/noindex-->
+<div class="table-wrapper table">
+  <table class="data">
+    <tr>
+      <th>
+			  Дата ставки
+			</th>
+      <th>
+			  Ставка RUONIA, % годовых
+			</th>
+      <th>
+			 Объем сделок RUONIA, млрд руб.
+			</th>
+      <th>
+			  Количество сделок, ед.
+			</th>
+      <th>
+			 Количество участников RUONIA, совершавших сделки в данный день, ед.
+			</th>
+      <th>
+			  Минимальная процентная ставка, % годовых
+			</th>
+      <th>
+			25-й процентиль по процентным ставкам, % годовых
+			</th>
+      <th>
+			75-й процентиль по процентным ставкам, % годовых
+			</th>
+      <th>
+			Максимальная процентная ставка, % годовых
+			</th>
+      <th>
+			Статус расчета
+			</th>
+      <th>
+			  Дата публикации
+			</th>
+    </tr>
+    <tr>
+      <td>30.12.2019</td>
+      <td class="right">6,23</td>
+      <td class="right">24,45</td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right">31.12.2019</td>
+    </tr>
+    <tr>
+      <td>27.12.2019</td>
+      <td class="right">6,23</td>
+      <td class="right">106,60</td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right">30.12.2019</td>
+    </tr>
+    <tr>
+      <td>26.12.2019</td>
+      <td class="right">6,18</td>
+      <td class="right">76,80</td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right">27.12.2019</td>
+    </tr>
+    <tr>
+      <td>25.12.2019</td>
+      <td class="right">6,22</td>
+      <td class="right">140,94</td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right">26.12.2019</td>
+    </tr>
+    <tr>
+      <td>24.12.2019</td>
+      <td class="right">6,07</td>
+      <td class="right">90,70</td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right">25.12.2019</td>
+    </tr>
+    <tr>
+      <td>23.12.2019</td>
+      <td class="right">6,02</td>
+      <td class="right">107,35</td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right">24.12.2019</td>
+    </tr>
+    <tr>
+      <td>20.12.2019</td>
+      <td class="right">6,04</td>
+      <td class="right">139,45</td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right">23.12.2019</td>
+    </tr>
+    <tr>
+      <td>19.12.2019</td>
+      <td class="right">5,94</td>
+      <td class="right">102,00</td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right">20.12.2019</td>
+    </tr>
+    <tr>
+      <td>18.12.2019</td>
+      <td class="right">5,89</td>
+      <td class="right">120,65</td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right">19.12.2019</td>
+    </tr>
+    <tr>
+      <td>17.12.2019</td>
+      <td class="right">5,85</td>
+      <td class="right">124,38</td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right">18.12.2019</td>
+    </tr>
+    <tr>
+      <td>16.12.2019</td>
+      <td class="right">5,90</td>
+      <td class="right">130,20</td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right">17.12.2019</td>
+    </tr>
+    <tr>
+      <td>13.12.2019</td>
+      <td class="right">5,98</td>
+      <td class="right">128,15</td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right">16.12.2019</td>
+    </tr>
+    <tr>
+      <td>12.12.2019</td>
+      <td class="right">6,04</td>
+      <td class="right">100,30</td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right">13.12.2019</td>
+    </tr>
+    <tr>
+      <td>11.12.2019</td>
+      <td class="right">6,22</td>
+      <td class="right">154,70</td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right">12.12.2019</td>
+    </tr>
+    <tr>
+      <td>10.12.2019</td>
+      <td class="right">6,12</td>
+      <td class="right">58,50</td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right">11.12.2019</td>
+    </tr>
+    <tr>
+      <td>09.12.2019</td>
+      <td class="right">6,20</td>
+      <td class="right">72,70</td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right">10.12.2019</td>
+    </tr>
+    <tr>
+      <td>06.12.2019</td>
+      <td class="right">6,24</td>
+      <td class="right">104,30</td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right">09.12.2019</td>
+    </tr>
+    <tr>
+      <td>05.12.2019</td>
+      <td class="right">6,39</td>
+      <td class="right">78,90</td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right">06.12.2019</td>
+    </tr>
+    <tr>
+      <td>04.12.2019</td>
+      <td class="right">6,46</td>
+      <td class="right">94,10</td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right">05.12.2019</td>
+    </tr>
+    <tr>
+      <td>03.12.2019</td>
+      <td class="right">6,48</td>
+      <td class="right">74,50</td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right">04.12.2019</td>
+    </tr>
+    <tr>
+      <td>02.12.2019</td>
+      <td class="right">6,60</td>
+      <td class="right">65,70</td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right">03.12.2019</td>
+    </tr>
+    <tr>
+      <td>29.11.2019</td>
+      <td class="right">6,60</td>
+      <td class="right">73,80</td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right">02.12.2019</td>
+    </tr>
+    <tr>
+      <td>28.11.2019</td>
+      <td class="right">6,49</td>
+      <td class="right">73,60</td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right">29.11.2019</td>
+    </tr>
+    <tr>
+      <td>27.11.2019</td>
+      <td class="right">6,46</td>
+      <td class="right">52,05</td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right">28.11.2019</td>
+    </tr>
+    <tr>
+      <td>26.11.2019</td>
+      <td class="right">6,51</td>
+      <td class="right">87,30</td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right">27.11.2019</td>
+    </tr>
+    <tr>
+      <td>25.11.2019</td>
+      <td class="right">6,56</td>
+      <td class="right">102,60</td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right">26.11.2019</td>
+    </tr>
+    <tr>
+      <td>22.11.2019</td>
+      <td class="right">6,49</td>
+      <td class="right">81,40</td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right">25.11.2019</td>
+    </tr>
+    <tr>
+      <td>21.11.2019</td>
+      <td class="right">6,45</td>
+      <td class="right">50,20</td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right">22.11.2019</td>
+    </tr>
+    <tr>
+      <td>20.11.2019</td>
+      <td class="right">6,49</td>
+      <td class="right">66,40</td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right">21.11.2019</td>
+    </tr>
+    <tr>
+      <td>19.11.2019</td>
+      <td class="right">6,50</td>
+      <td class="right">34,15</td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right">20.11.2019</td>
+    </tr>
+    <tr>
+      <td>18.11.2019</td>
+      <td class="right">6,43</td>
+      <td class="right">60,80</td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right">19.11.2019</td>
+    </tr>
+    <tr>
+      <td>15.11.2019</td>
+      <td class="right">6,41</td>
+      <td class="right">48,56</td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right">18.11.2019</td>
+    </tr>
+    <tr>
+      <td>14.11.2019</td>
+      <td class="right">6,39</td>
+      <td class="right">65,90</td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right">15.11.2019</td>
+    </tr>
+    <tr>
+      <td>13.11.2019</td>
+      <td class="right">6,38</td>
+      <td class="right">67,15</td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right">14.11.2019</td>
+    </tr>
+    <tr>
+      <td>12.11.2019</td>
+      <td class="right">6,43</td>
+      <td class="right">49,15</td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right">13.11.2019</td>
+    </tr>
+    <tr>
+      <td>11.11.2019</td>
+      <td class="right">6,37</td>
+      <td class="right">28,15</td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right">12.11.2019</td>
+    </tr>
+    <tr>
+      <td>08.11.2019</td>
+      <td class="right">6,40</td>
+      <td class="right">42,40</td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right">11.11.2019</td>
+    </tr>
+    <tr>
+      <td>07.11.2019</td>
+      <td class="right">6,42</td>
+      <td class="right">31,90</td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right">08.11.2019</td>
+    </tr>
+    <tr>
+      <td>06.11.2019</td>
+      <td class="right">6,53</td>
+      <td class="right">69,00</td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right">07.11.2019</td>
+    </tr>
+    <tr>
+      <td>05.11.2019</td>
+      <td class="right">6,27</td>
+      <td class="right">67,20</td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right">06.11.2019</td>
+    </tr>
+    <tr>
+      <td>01.11.2019</td>
+      <td class="right">6,35</td>
+      <td class="right">114,60</td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right">05.11.2019</td>
+    </tr>
+    <tr>
+      <td>31.10.2019</td>
+      <td class="right">6,60</td>
+      <td class="right">76,70</td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right">01.11.2019</td>
+    </tr>
+    <tr>
+      <td>30.10.2019</td>
+      <td class="right">6,56</td>
+      <td class="right">65,70</td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right">31.10.2019</td>
+    </tr>
+    <tr>
+      <td>29.10.2019</td>
+      <td class="right">6,76</td>
+      <td class="right">79,55</td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right">30.10.2019</td>
+    </tr>
+    <tr>
+      <td>28.10.2019</td>
+      <td class="right">6,71</td>
+      <td class="right">43,50</td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right">29.10.2019</td>
+    </tr>
+    <tr>
+      <td>25.10.2019</td>
+      <td class="right">6,75</td>
+      <td class="right">154,30</td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right">28.10.2019</td>
+    </tr>
+    <tr>
+      <td>24.10.2019</td>
+      <td class="right">6,63</td>
+      <td class="right">78,80</td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right">25.10.2019</td>
+    </tr>
+    <tr>
+      <td>23.10.2019</td>
+      <td class="right">6,62</td>
+      <td class="right">68,60</td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right">24.10.2019</td>
+    </tr>
+    <tr>
+      <td>22.10.2019</td>
+      <td class="right">6,61</td>
+      <td class="right">110,50</td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right">23.10.2019</td>
+    </tr>
+    <tr>
+      <td>21.10.2019</td>
+      <td class="right">6,77</td>
+      <td class="right">71,10</td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right">22.10.2019</td>
+    </tr>
+    <tr>
+      <td>18.10.2019</td>
+      <td class="right">6,77</td>
+      <td class="right">77,00</td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right">21.10.2019</td>
+    </tr>
+    <tr>
+      <td>17.10.2019</td>
+      <td class="right">6,79</td>
+      <td class="right">82,30</td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right">18.10.2019</td>
+    </tr>
+    <tr>
+      <td>16.10.2019</td>
+      <td class="right">6,81</td>
+      <td class="right">76,00</td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right">17.10.2019</td>
+    </tr>
+    <tr>
+      <td>15.10.2019</td>
+      <td class="right">6,83</td>
+      <td class="right">62,05</td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right">16.10.2019</td>
+    </tr>
+    <tr>
+      <td>14.10.2019</td>
+      <td class="right">6,75</td>
+      <td class="right">25,85</td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right">15.10.2019</td>
+    </tr>
+    <tr>
+      <td>11.10.2019</td>
+      <td class="right">6,80</td>
+      <td class="right">60,80</td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right">14.10.2019</td>
+    </tr>
+    <tr>
+      <td>10.10.2019</td>
+      <td class="right">6,78</td>
+      <td class="right">61,60</td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right">11.10.2019</td>
+    </tr>
+    <tr>
+      <td>09.10.2019</td>
+      <td class="right">6,86</td>
+      <td class="right">41,10</td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right">10.10.2019</td>
+    </tr>
+    <tr>
+      <td>08.10.2019</td>
+      <td class="right">6,82</td>
+      <td class="right">44,80</td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right">09.10.2019</td>
+    </tr>
+    <tr>
+      <td>07.10.2019</td>
+      <td class="right">7,16</td>
+      <td class="right">8,30</td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right">08.10.2019</td>
+    </tr>
+    <tr>
+      <td>04.10.2019</td>
+      <td class="right">6,82</td>
+      <td class="right">55,45</td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right">07.10.2019</td>
+    </tr>
+    <tr>
+      <td>03.10.2019</td>
+      <td class="right">6,79</td>
+      <td class="right">43,30</td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right">04.10.2019</td>
+    </tr>
+    <tr>
+      <td>02.10.2019</td>
+      <td class="right">6,81</td>
+      <td class="right">55,80</td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right">03.10.2019</td>
+    </tr>
+    <tr>
+      <td>01.10.2019</td>
+      <td class="right">6,85</td>
+      <td class="right">72,00</td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right">02.10.2019</td>
+    </tr>
+    <tr>
+      <td>30.09.2019</td>
+      <td class="right">6,89</td>
+      <td class="right">68,12</td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right">01.10.2019</td>
+    </tr>
+    <tr>
+      <td>27.09.2019</td>
+      <td class="right">6,80</td>
+      <td class="right">95,65</td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right">30.09.2019</td>
+    </tr>
+    <tr>
+      <td>26.09.2019</td>
+      <td class="right">6,79</td>
+      <td class="right">35,40</td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right">27.09.2019</td>
+    </tr>
+    <tr>
+      <td>25.09.2019</td>
+      <td class="right">6,97</td>
+      <td class="right">59,10</td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right">26.09.2019</td>
+    </tr>
+    <tr>
+      <td>24.09.2019</td>
+      <td class="right">6,63</td>
+      <td class="right">76,55</td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right">25.09.2019</td>
+    </tr>
+    <tr>
+      <td>23.09.2019</td>
+      <td class="right">6,69</td>
+      <td class="right">81,20</td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right">24.09.2019</td>
+    </tr>
+    <tr>
+      <td>20.09.2019</td>
+      <td class="right">6,69</td>
+      <td class="right">60,50</td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right">23.09.2019</td>
+    </tr>
+    <tr>
+      <td>19.09.2019</td>
+      <td class="right">6,88</td>
+      <td class="right">61,90</td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right">20.09.2019</td>
+    </tr>
+    <tr>
+      <td>18.09.2019</td>
+      <td class="right">6,74</td>
+      <td class="right">39,45</td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right">19.09.2019</td>
+    </tr>
+    <tr>
+      <td>17.09.2019</td>
+      <td class="right">6,79</td>
+      <td class="right">81,65</td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right">18.09.2019</td>
+    </tr>
+    <tr>
+      <td>16.09.2019</td>
+      <td class="right">6,73</td>
+      <td class="right">54,90</td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right">17.09.2019</td>
+    </tr>
+    <tr>
+      <td>13.09.2019</td>
+      <td class="right">6,74</td>
+      <td class="right">77,85</td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right">16.09.2019</td>
+    </tr>
+    <tr>
+      <td>12.09.2019</td>
+      <td class="right">6,84</td>
+      <td class="right">38,65</td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right">13.09.2019</td>
+    </tr>
+    <tr>
+      <td>11.09.2019</td>
+      <td class="right">6,78</td>
+      <td class="right">45,85</td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right">12.09.2019</td>
+    </tr>
+    <tr>
+      <td>10.09.2019</td>
+      <td class="right">6,71</td>
+      <td class="right">50,05</td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right">11.09.2019</td>
+    </tr>
+    <tr>
+      <td>09.09.2019</td>
+      <td class="right">6,75</td>
+      <td class="right">43,05</td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right">10.09.2019</td>
+    </tr>
+    <tr>
+      <td>06.09.2019</td>
+      <td class="right">6,91</td>
+      <td class="right">47,75</td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right">09.09.2019</td>
+    </tr>
+    <tr>
+      <td>05.09.2019</td>
+      <td class="right">6,83</td>
+      <td class="right">58,55</td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right">06.09.2019</td>
+    </tr>
+    <tr>
+      <td>04.09.2019</td>
+      <td class="right">6,99</td>
+      <td class="right">83,50</td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right">05.09.2019</td>
+    </tr>
+    <tr>
+      <td>03.09.2019</td>
+      <td class="right">7,13</td>
+      <td class="right">53,30</td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right">04.09.2019</td>
+    </tr>
+    <tr>
+      <td>02.09.2019</td>
+      <td class="right">7,10</td>
+      <td class="right">65,60</td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right">03.09.2019</td>
+    </tr>
+    <tr>
+      <td>30.08.2019</td>
+      <td class="right">7,13</td>
+      <td class="right">62,95</td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right">02.09.2019</td>
+    </tr>
+    <tr>
+      <td>29.08.2019</td>
+      <td class="right">7,04</td>
+      <td class="right">57,70</td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right">30.08.2019</td>
+    </tr>
+    <tr>
+      <td>28.08.2019</td>
+      <td class="right">7,11</td>
+      <td class="right">56,30</td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right">29.08.2019</td>
+    </tr>
+    <tr>
+      <td>27.08.2019</td>
+      <td class="right">7,17</td>
+      <td class="right">61,47</td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right">28.08.2019</td>
+    </tr>
+    <tr>
+      <td>26.08.2019</td>
+      <td class="right">7,41</td>
+      <td class="right">61,02</td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right">27.08.2019</td>
+    </tr>
+    <tr>
+      <td>23.08.2019</td>
+      <td class="right">7,00</td>
+      <td class="right">99,25</td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right">26.08.2019</td>
+    </tr>
+    <tr>
+      <td>22.08.2019</td>
+      <td class="right">6,98</td>
+      <td class="right">65,10</td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right">23.08.2019</td>
+    </tr>
+    <tr>
+      <td>21.08.2019</td>
+      <td class="right">6,98</td>
+      <td class="right">70,85</td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right">22.08.2019</td>
+    </tr>
+    <tr>
+      <td>20.08.2019</td>
+      <td class="right">7,05</td>
+      <td class="right">69,25</td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right">21.08.2019</td>
+    </tr>
+    <tr>
+      <td>19.08.2019</td>
+      <td class="right">7,08</td>
+      <td class="right">63,75</td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right">20.08.2019</td>
+    </tr>
+    <tr>
+      <td>16.08.2019</td>
+      <td class="right">7,05</td>
+      <td class="right">49,25</td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right">19.08.2019</td>
+    </tr>
+    <tr>
+      <td>15.08.2019</td>
+      <td class="right">7,00</td>
+      <td class="right">60,10</td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right">16.08.2019</td>
+    </tr>
+    <tr>
+      <td>14.08.2019</td>
+      <td class="right">7,02</td>
+      <td class="right">44,95</td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right">15.08.2019</td>
+    </tr>
+    <tr>
+      <td>13.08.2019</td>
+      <td class="right">7,01</td>
+      <td class="right">48,65</td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right">14.08.2019</td>
+    </tr>
+    <tr>
+      <td>12.08.2019</td>
+      <td class="right">7,04</td>
+      <td class="right">52,25</td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right">13.08.2019</td>
+    </tr>
+    <tr>
+      <td>09.08.2019</td>
+      <td class="right">7,06</td>
+      <td class="right">49,50</td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right">12.08.2019</td>
+    </tr>
+    <tr>
+      <td>08.08.2019</td>
+      <td class="right">7,08</td>
+      <td class="right">50,70</td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right">09.08.2019</td>
+    </tr>
+    <tr>
+      <td>07.08.2019</td>
+      <td class="right">7,10</td>
+      <td class="right">58,59</td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right">08.08.2019</td>
+    </tr>
+    <tr>
+      <td>06.08.2019</td>
+      <td class="right">7,04</td>
+      <td class="right">51,00</td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right">07.08.2019</td>
+    </tr>
+    <tr>
+      <td>05.08.2019</td>
+      <td class="right">7,04</td>
+      <td class="right">101,05</td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right">06.08.2019</td>
+    </tr>
+    <tr>
+      <td>02.08.2019</td>
+      <td class="right">7,18</td>
+      <td class="right">61,00</td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right">05.08.2019</td>
+    </tr>
+    <tr>
+      <td>01.08.2019</td>
+      <td class="right">7,28</td>
+      <td class="right">69,90</td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right">02.08.2019</td>
+    </tr>
+    <tr>
+      <td>31.07.2019</td>
+      <td class="right">7,30</td>
+      <td class="right">52,90</td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right">01.08.2019</td>
+    </tr>
+    <tr>
+      <td>30.07.2019</td>
+      <td class="right">7,25</td>
+      <td class="right">88,15</td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right">31.07.2019</td>
+    </tr>
+    <tr>
+      <td>29.07.2019</td>
+      <td class="right">7,15</td>
+      <td class="right">75,60</td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right">30.07.2019</td>
+    </tr>
+    <tr>
+      <td>26.07.2019</td>
+      <td class="right">7,18</td>
+      <td class="right">92,60</td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right">29.07.2019</td>
+    </tr>
+    <tr>
+      <td>25.07.2019</td>
+      <td class="right">7,23</td>
+      <td class="right">69,55</td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right">26.07.2019</td>
+    </tr>
+    <tr>
+      <td>24.07.2019</td>
+      <td class="right">7,11</td>
+      <td class="right">131,75</td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right">25.07.2019</td>
+    </tr>
+    <tr>
+      <td>23.07.2019</td>
+      <td class="right">7,23</td>
+      <td class="right">75,75</td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right">24.07.2019</td>
+    </tr>
+    <tr>
+      <td>22.07.2019</td>
+      <td class="right">7,20</td>
+      <td class="right">46,05</td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right">23.07.2019</td>
+    </tr>
+    <tr>
+      <td>19.07.2019</td>
+      <td class="right">7,27</td>
+      <td class="right">56,70</td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right">22.07.2019</td>
+    </tr>
+    <tr>
+      <td>18.07.2019</td>
+      <td class="right">7,27</td>
+      <td class="right">87,30</td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right">19.07.2019</td>
+    </tr>
+    <tr>
+      <td>17.07.2019</td>
+      <td class="right">7,28</td>
+      <td class="right">57,60</td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right">18.07.2019</td>
+    </tr>
+    <tr>
+      <td>16.07.2019</td>
+      <td class="right">7,28</td>
+      <td class="right">88,15</td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right">17.07.2019</td>
+    </tr>
+    <tr>
+      <td>15.07.2019</td>
+      <td class="right">7,26</td>
+      <td class="right">60,90</td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right">16.07.2019</td>
+    </tr>
+    <tr>
+      <td>12.07.2019</td>
+      <td class="right">7,26</td>
+      <td class="right">59,70</td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right">15.07.2019</td>
+    </tr>
+    <tr>
+      <td>11.07.2019</td>
+      <td class="right">7,25</td>
+      <td class="right">61,40</td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right">12.07.2019</td>
+    </tr>
+    <tr>
+      <td>10.07.2019</td>
+      <td class="right">7,31</td>
+      <td class="right">54,15</td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right">11.07.2019</td>
+    </tr>
+    <tr>
+      <td>09.07.2019</td>
+      <td class="right">7,20</td>
+      <td class="right">48,40</td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right">10.07.2019</td>
+    </tr>
+    <tr>
+      <td>08.07.2019</td>
+      <td class="right">6,99</td>
+      <td class="right">78,50</td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right">09.07.2019</td>
+    </tr>
+    <tr>
+      <td>05.07.2019</td>
+      <td class="right">7,14</td>
+      <td class="right">72,00</td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right">08.07.2019</td>
+    </tr>
+    <tr>
+      <td>04.07.2019</td>
+      <td class="right">7,37</td>
+      <td class="right">62,70</td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right">05.07.2019</td>
+    </tr>
+    <tr>
+      <td>03.07.2019</td>
+      <td class="right">7,28</td>
+      <td class="right">25,35</td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right">04.07.2019</td>
+    </tr>
+    <tr>
+      <td>02.07.2019</td>
+      <td class="right">7,34</td>
+      <td class="right">61,38</td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right">03.07.2019</td>
+    </tr>
+    <tr>
+      <td>01.07.2019</td>
+      <td class="right">7,39</td>
+      <td class="right">46,22</td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right">02.07.2019</td>
+    </tr>
+    <tr>
+      <td>28.06.2019</td>
+      <td class="right">7,55</td>
+      <td class="right">64,15</td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right">01.07.2019</td>
+    </tr>
+    <tr>
+      <td>27.06.2019</td>
+      <td class="right">7,50</td>
+      <td class="right">42,27</td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right">28.06.2019</td>
+    </tr>
+    <tr>
+      <td>26.06.2019</td>
+      <td class="right">7,43</td>
+      <td class="right">61,50</td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right">27.06.2019</td>
+    </tr>
+    <tr>
+      <td>25.06.2019</td>
+      <td class="right">7,51</td>
+      <td class="right">57,00</td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right">26.06.2019</td>
+    </tr>
+    <tr>
+      <td>24.06.2019</td>
+      <td class="right">7,41</td>
+      <td class="right">42,60</td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right">25.06.2019</td>
+    </tr>
+    <tr>
+      <td>21.06.2019</td>
+      <td class="right">7,41</td>
+      <td class="right">59,80</td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right">24.06.2019</td>
+    </tr>
+    <tr>
+      <td>20.06.2019</td>
+      <td class="right">7,40</td>
+      <td class="right">32,30</td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right">21.06.2019</td>
+    </tr>
+    <tr>
+      <td>19.06.2019</td>
+      <td class="right">7,49</td>
+      <td class="right">38,90</td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right">20.06.2019</td>
+    </tr>
+    <tr>
+      <td>18.06.2019</td>
+      <td class="right">7,48</td>
+      <td class="right">56,50</td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right">19.06.2019</td>
+    </tr>
+    <tr>
+      <td>17.06.2019</td>
+      <td class="right">7,41</td>
+      <td class="right">35,88</td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right">18.06.2019</td>
+    </tr>
+    <tr>
+      <td>14.06.2019</td>
+      <td class="right">7,49</td>
+      <td class="right">47,27</td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right">17.06.2019</td>
+    </tr>
+    <tr>
+      <td>13.06.2019</td>
+      <td class="right">7,50</td>
+      <td class="right">42,90</td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right">14.06.2019</td>
+    </tr>
+    <tr>
+      <td>11.06.2019</td>
+      <td class="right">7,53</td>
+      <td class="right">62,60</td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right">13.06.2019</td>
+    </tr>
+    <tr>
+      <td>10.06.2019</td>
+      <td class="right">7,54</td>
+      <td class="right">42,03</td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right">11.06.2019</td>
+    </tr>
+    <tr>
+      <td>07.06.2019</td>
+      <td class="right">7,59</td>
+      <td class="right">64,17</td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right">10.06.2019</td>
+    </tr>
+    <tr>
+      <td>06.06.2019</td>
+      <td class="right">7,73</td>
+      <td class="right">16,90</td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right">07.06.2019</td>
+    </tr>
+    <tr>
+      <td>05.06.2019</td>
+      <td class="right">7,75</td>
+      <td class="right">73,20</td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right">06.06.2019</td>
+    </tr>
+    <tr>
+      <td>04.06.2019</td>
+      <td class="right">7,56</td>
+      <td class="right">82,50</td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right">05.06.2019</td>
+    </tr>
+    <tr>
+      <td>03.06.2019</td>
+      <td class="right">7,71</td>
+      <td class="right">61,90</td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right">04.06.2019</td>
+    </tr>
+    <tr>
+      <td>31.05.2019</td>
+      <td class="right">7,89</td>
+      <td class="right">28,85</td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right">03.06.2019</td>
+    </tr>
+    <tr>
+      <td>30.05.2019</td>
+      <td class="right">8,06</td>
+      <td class="right">83,70</td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right">31.05.2019</td>
+    </tr>
+    <tr>
+      <td>29.05.2019</td>
+      <td class="right">7,81</td>
+      <td class="right">72,63</td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right">30.05.2019</td>
+    </tr>
+    <tr>
+      <td>28.05.2019</td>
+      <td class="right">7,84</td>
+      <td class="right">58,65</td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right">29.05.2019</td>
+    </tr>
+    <tr>
+      <td>27.05.2019</td>
+      <td class="right">7,60</td>
+      <td class="right">127,65</td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right">28.05.2019</td>
+    </tr>
+    <tr>
+      <td>24.05.2019</td>
+      <td class="right">7,40</td>
+      <td class="right">80,09</td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right">27.05.2019</td>
+    </tr>
+    <tr>
+      <td>23.05.2019</td>
+      <td class="right">7,48</td>
+      <td class="right">50,81</td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right">24.05.2019</td>
+    </tr>
+    <tr>
+      <td>22.05.2019</td>
+      <td class="right">7,50</td>
+      <td class="right">77,70</td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right">23.05.2019</td>
+    </tr>
+    <tr>
+      <td>21.05.2019</td>
+      <td class="right">7,63</td>
+      <td class="right">58,47</td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right">22.05.2019</td>
+    </tr>
+    <tr>
+      <td>20.05.2019</td>
+      <td class="right">7,67</td>
+      <td class="right">22,87</td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right">21.05.2019</td>
+    </tr>
+    <tr>
+      <td>17.05.2019</td>
+      <td class="right">7,68</td>
+      <td class="right">31,95</td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right">20.05.2019</td>
+    </tr>
+    <tr>
+      <td>16.05.2019</td>
+      <td class="right">7,63</td>
+      <td class="right">35,90</td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right">17.05.2019</td>
+    </tr>
+    <tr>
+      <td>15.05.2019</td>
+      <td class="right">7,65</td>
+      <td class="right">64,55</td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right">16.05.2019</td>
+    </tr>
+    <tr>
+      <td>14.05.2019</td>
+      <td class="right">7,61</td>
+      <td class="right">29,05</td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right">15.05.2019</td>
+    </tr>
+    <tr>
+      <td>13.05.2019</td>
+      <td class="right">7,76</td>
+      <td class="right">30,50</td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right">14.05.2019</td>
+    </tr>
+    <tr>
+      <td>08.05.2019</td>
+      <td class="right">7,59</td>
+      <td class="right">36,10</td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right">13.05.2019</td>
+    </tr>
+    <tr>
+      <td>07.05.2019</td>
+      <td class="right">7,50</td>
+      <td class="right">116,72</td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right">08.05.2019</td>
+    </tr>
+    <tr>
+      <td>06.05.2019</td>
+      <td class="right">7,37</td>
+      <td class="right">66,90</td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right">07.05.2019</td>
+    </tr>
+    <tr>
+      <td>30.04.2019</td>
+      <td class="right">7,96</td>
+      <td class="right">96,09</td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right">06.05.2019</td>
+    </tr>
+    <tr>
+      <td>29.04.2019</td>
+      <td class="right">7,96</td>
+      <td class="right">71,39</td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right">30.04.2019</td>
+    </tr>
+    <tr>
+      <td>26.04.2019</td>
+      <td class="right">7,56</td>
+      <td class="right">69,84</td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right">29.04.2019</td>
+    </tr>
+    <tr>
+      <td>25.04.2019</td>
+      <td class="right">7,49</td>
+      <td class="right">76,10</td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right">26.04.2019</td>
+    </tr>
+    <tr>
+      <td>24.04.2019</td>
+      <td class="right">7,32</td>
+      <td class="right">156,10</td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right">25.04.2019</td>
+    </tr>
+    <tr>
+      <td>23.04.2019</td>
+      <td class="right">7,36</td>
+      <td class="right">74,90</td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right">24.04.2019</td>
+    </tr>
+    <tr>
+      <td>22.04.2019</td>
+      <td class="right">7,45</td>
+      <td class="right">118,36</td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right">23.04.2019</td>
+    </tr>
+    <tr>
+      <td>19.04.2019</td>
+      <td class="right">7,61</td>
+      <td class="right">68,50</td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right">22.04.2019</td>
+    </tr>
+    <tr>
+      <td>18.04.2019</td>
+      <td class="right">7,59</td>
+      <td class="right">43,67</td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right">19.04.2019</td>
+    </tr>
+    <tr>
+      <td>17.04.2019</td>
+      <td class="right">7,59</td>
+      <td class="right">47,80</td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right">18.04.2019</td>
+    </tr>
+    <tr>
+      <td>16.04.2019</td>
+      <td class="right">7,98</td>
+      <td class="right">66,54</td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right">17.04.2019</td>
+    </tr>
+    <tr>
+      <td>15.04.2019</td>
+      <td class="right">7,89</td>
+      <td class="right">128,39</td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right">16.04.2019</td>
+    </tr>
+    <tr>
+      <td>12.04.2019</td>
+      <td class="right">7,89</td>
+      <td class="right">96,87</td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right">15.04.2019</td>
+    </tr>
+    <tr>
+      <td>11.04.2019</td>
+      <td class="right">7,79</td>
+      <td class="right">135,55</td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right">12.04.2019</td>
+    </tr>
+    <tr>
+      <td>10.04.2019</td>
+      <td class="right">7,64</td>
+      <td class="right">114,85</td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right">11.04.2019</td>
+    </tr>
+    <tr>
+      <td>09.04.2019</td>
+      <td class="right">7,70</td>
+      <td class="right">92,93</td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right">10.04.2019</td>
+    </tr>
+    <tr>
+      <td>08.04.2019</td>
+      <td class="right">7,64</td>
+      <td class="right">83,10</td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right">09.04.2019</td>
+    </tr>
+    <tr>
+      <td>05.04.2019</td>
+      <td class="right">7,82</td>
+      <td class="right">68,66</td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right">08.04.2019</td>
+    </tr>
+    <tr>
+      <td>04.04.2019</td>
+      <td class="right">7,72</td>
+      <td class="right">55,50</td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right">05.04.2019</td>
+    </tr>
+    <tr>
+      <td>03.04.2019</td>
+      <td class="right">7,64</td>
+      <td class="right">69,30</td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right">04.04.2019</td>
+    </tr>
+    <tr>
+      <td>02.04.2019</td>
+      <td class="right">7,61</td>
+      <td class="right">63,00</td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right">03.04.2019</td>
+    </tr>
+    <tr>
+      <td>01.04.2019</td>
+      <td class="right">7,61</td>
+      <td class="right">89,70</td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right">02.04.2019</td>
+    </tr>
+    <tr>
+      <td>29.03.2019</td>
+      <td class="right">7,81</td>
+      <td class="right">137,80</td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right">01.04.2019</td>
+    </tr>
+    <tr>
+      <td>28.03.2019</td>
+      <td class="right">7,52</td>
+      <td class="right">122,04</td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right">29.03.2019</td>
+    </tr>
+    <tr>
+      <td>27.03.2019</td>
+      <td class="right">7,63</td>
+      <td class="right">142,16</td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right">28.03.2019</td>
+    </tr>
+    <tr>
+      <td>26.03.2019</td>
+      <td class="right">7,76</td>
+      <td class="right">134,30</td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right">27.03.2019</td>
+    </tr>
+    <tr>
+      <td>25.03.2019</td>
+      <td class="right">7,81</td>
+      <td class="right">174,95</td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right">26.03.2019</td>
+    </tr>
+    <tr>
+      <td>22.03.2019</td>
+      <td class="right">7,45</td>
+      <td class="right">123,50</td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right">25.03.2019</td>
+    </tr>
+    <tr>
+      <td>21.03.2019</td>
+      <td class="right">7,44</td>
+      <td class="right">149,60</td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right">22.03.2019</td>
+    </tr>
+    <tr>
+      <td>20.03.2019</td>
+      <td class="right">7,42</td>
+      <td class="right">118,98</td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right">21.03.2019</td>
+    </tr>
+    <tr>
+      <td>19.03.2019</td>
+      <td class="right">7,46</td>
+      <td class="right">114,90</td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right">20.03.2019</td>
+    </tr>
+    <tr>
+      <td>18.03.2019</td>
+      <td class="right">7,45</td>
+      <td class="right">108,35</td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right">19.03.2019</td>
+    </tr>
+    <tr>
+      <td>15.03.2019</td>
+      <td class="right">7,50</td>
+      <td class="right">131,26</td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right">18.03.2019</td>
+    </tr>
+    <tr>
+      <td>14.03.2019</td>
+      <td class="right">7,48</td>
+      <td class="right">96,07</td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right">15.03.2019</td>
+    </tr>
+    <tr>
+      <td>13.03.2019</td>
+      <td class="right">7,53</td>
+      <td class="right">96,91</td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right">14.03.2019</td>
+    </tr>
+    <tr>
+      <td>12.03.2019</td>
+      <td class="right">7,54</td>
+      <td class="right">153,90</td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right">13.03.2019</td>
+    </tr>
+    <tr>
+      <td>11.03.2019</td>
+      <td class="right">7,69</td>
+      <td class="right">97,90</td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right">12.03.2019</td>
+    </tr>
+    <tr>
+      <td>07.03.2019</td>
+      <td class="right">7,78</td>
+      <td class="right">114,20</td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right">11.03.2019</td>
+    </tr>
+    <tr>
+      <td>06.03.2019</td>
+      <td class="right">7,73</td>
+      <td class="right">72,00</td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right">07.03.2019</td>
+    </tr>
+    <tr>
+      <td>05.03.2019</td>
+      <td class="right">7,72</td>
+      <td class="right">58,55</td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right">06.03.2019</td>
+    </tr>
+    <tr>
+      <td>04.03.2019</td>
+      <td class="right">7,59</td>
+      <td class="right">121,70</td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right">05.03.2019</td>
+    </tr>
+    <tr>
+      <td>01.03.2019</td>
+      <td class="right">7,51</td>
+      <td class="right">136,10</td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right">04.03.2019</td>
+    </tr>
+    <tr>
+      <td>28.02.2019</td>
+      <td class="right">7,54</td>
+      <td class="right">219,85</td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right">01.03.2019</td>
+    </tr>
+    <tr>
+      <td>27.02.2019</td>
+      <td class="right">7,64</td>
+      <td class="right">48,80</td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right">28.02.2019</td>
+    </tr>
+    <tr>
+      <td>26.02.2019</td>
+      <td class="right">7,49</td>
+      <td class="right">90,00</td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right">27.02.2019</td>
+    </tr>
+    <tr>
+      <td>25.02.2019</td>
+      <td class="right">7,50</td>
+      <td class="right">80,10</td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right">26.02.2019</td>
+    </tr>
+    <tr>
+      <td>22.02.2019</td>
+      <td class="right">7,20</td>
+      <td class="right">204,55</td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right">25.02.2019</td>
+    </tr>
+    <tr>
+      <td>21.02.2019</td>
+      <td class="right">7,38</td>
+      <td class="right">139,60</td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right">22.02.2019</td>
+    </tr>
+    <tr>
+      <td>20.02.2019</td>
+      <td class="right">7,54</td>
+      <td class="right">109,15</td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right">21.02.2019</td>
+    </tr>
+    <tr>
+      <td>19.02.2019</td>
+      <td class="right">7,62</td>
+      <td class="right">82,27</td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right">20.02.2019</td>
+    </tr>
+    <tr>
+      <td>18.02.2019</td>
+      <td class="right">7,56</td>
+      <td class="right">73,80</td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right">19.02.2019</td>
+    </tr>
+    <tr>
+      <td>15.02.2019</td>
+      <td class="right">7,54</td>
+      <td class="right">44,00</td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right">18.02.2019</td>
+    </tr>
+    <tr>
+      <td>14.02.2019</td>
+      <td class="right">7,34</td>
+      <td class="right">89,40</td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right">15.02.2019</td>
+    </tr>
+    <tr>
+      <td>13.02.2019</td>
+      <td class="right">7,53</td>
+      <td class="right">104,40</td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right">14.02.2019</td>
+    </tr>
+    <tr>
+      <td>12.02.2019</td>
+      <td class="right">7,48</td>
+      <td class="right">90,80</td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right">13.02.2019</td>
+    </tr>
+    <tr>
+      <td>11.02.2019</td>
+      <td class="right">7,61</td>
+      <td class="right">96,70</td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right">12.02.2019</td>
+    </tr>
+    <tr>
+      <td>08.02.2019</td>
+      <td class="right">7,60</td>
+      <td class="right">92,90</td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right">11.02.2019</td>
+    </tr>
+    <tr>
+      <td>07.02.2019</td>
+      <td class="right">7,61</td>
+      <td class="right">104,05</td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right">08.02.2019</td>
+    </tr>
+    <tr>
+      <td>06.02.2019</td>
+      <td class="right">7,58</td>
+      <td class="right">122,50</td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right">07.02.2019</td>
+    </tr>
+    <tr>
+      <td>05.02.2019</td>
+      <td class="right">7,53</td>
+      <td class="right">100,10</td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right">06.02.2019</td>
+    </tr>
+    <tr>
+      <td>04.02.2019</td>
+      <td class="right">7,50</td>
+      <td class="right">100,75</td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right">05.02.2019</td>
+    </tr>
+    <tr>
+      <td>01.02.2019</td>
+      <td class="right">7,60</td>
+      <td class="right">192,68</td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right">04.02.2019</td>
+    </tr>
+    <tr>
+      <td>31.01.2019</td>
+      <td class="right">7,62</td>
+      <td class="right">136,33</td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right">01.02.2019</td>
+    </tr>
+    <tr>
+      <td>30.01.2019</td>
+      <td class="right">7,72</td>
+      <td class="right">133,98</td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right">31.01.2019</td>
+    </tr>
+    <tr>
+      <td>29.01.2019</td>
+      <td class="right">7,78</td>
+      <td class="right">140,38</td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right">30.01.2019</td>
+    </tr>
+    <tr>
+      <td>28.01.2019</td>
+      <td class="right">7,76</td>
+      <td class="right">118,48</td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right">29.01.2019</td>
+    </tr>
+    <tr>
+      <td>25.01.2019</td>
+      <td class="right">7,71</td>
+      <td class="right">150,81</td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right">28.01.2019</td>
+    </tr>
+    <tr>
+      <td>24.01.2019</td>
+      <td class="right">7,55</td>
+      <td class="right">128,33</td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right">25.01.2019</td>
+    </tr>
+    <tr>
+      <td>23.01.2019</td>
+      <td class="right">7,56</td>
+      <td class="right">160,05</td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right">24.01.2019</td>
+    </tr>
+    <tr>
+      <td>22.01.2019</td>
+      <td class="right">7,66</td>
+      <td class="right">81,90</td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right">23.01.2019</td>
+    </tr>
+    <tr>
+      <td>21.01.2019</td>
+      <td class="right">7,62</td>
+      <td class="right">75,15</td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right">22.01.2019</td>
+    </tr>
+    <tr>
+      <td>18.01.2019</td>
+      <td class="right">7,63</td>
+      <td class="right">89,80</td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right">21.01.2019</td>
+    </tr>
+    <tr>
+      <td>17.01.2019</td>
+      <td class="right">7,58</td>
+      <td class="right">116,90</td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right">18.01.2019</td>
+    </tr>
+    <tr>
+      <td>16.01.2019</td>
+      <td class="right">7,56</td>
+      <td class="right">100,40</td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right">17.01.2019</td>
+    </tr>
+    <tr>
+      <td>15.01.2019</td>
+      <td class="right">7,53</td>
+      <td class="right">146,50</td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right">16.01.2019</td>
+    </tr>
+    <tr>
+      <td>14.01.2019</td>
+      <td class="right">7,53</td>
+      <td class="right">145,73</td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right">15.01.2019</td>
+    </tr>
+    <tr>
+      <td>11.01.2019</td>
+      <td class="right">7,53</td>
+      <td class="right">177,00</td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right">14.01.2019</td>
+    </tr>
+    <tr>
+      <td>10.01.2019</td>
+      <td class="right">7,53</td>
+      <td class="right">144,19</td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right">11.01.2019</td>
+    </tr>
+    <tr>
+      <td>09.01.2019</td>
+      <td class="right">7,59</td>
+      <td class="right">121,60</td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right"> — </td>
+      <td class="right">10.01.2019</td>
+    </tr>
+  </table>
+</div>
+                    
+                    <!--/index-->
+
+    <div class="page-info">
+        <!--noindex-->
+        
+
+
+<div class="page-info_helpful"
+     data-page-feedback=""
+     data-feedback-url="/Content/PageInfo/RegisterFeedback">
+    <!--noindex-->
+    <div class="helpful" data-helpful="">
+        Страница была полезной?
+        <div class="helpful_btns">
+            <button class="helpful_btn _yes" data-helpful-btn="yes"><i class="helpful_icon"></i><span>Да</span></button>
+            <button class="helpful_btn _no" data-helpful-btn="no"><i class="helpful_icon"></i><span>Нет</span></button>
+        </div>
+    </div>
+    <!--/noindex-->
+</div>
+
+            <div class="page-info_last-update">Последнее обновление страницы: 04.12.2026</div>
+        <!--/noindex-->
+    </div>
+                </div>
+            </div>
+    </main>
+
+    <footer class="footer" id="footer">
+    <div class="offsetMenu footer_margin-left">
+        <div class="footer_main">
+            <div class="col-md-23 col-xl-22 offset-md-1 offset-xl-2 footer-size">
+                <div class="footer_top">
+                    <a class="footer_logo" href="/"></a>
+                    <div class="footer_up gotoUp">
+                        <div class="footer_up_title">Наверх</div>
+                        <div class="footer_up_icon"></div>
+                    </div>
+                </div>
+                
+<div class="footer_contacts">
+<div class="footer_address">107016, Москва, ул. Неглинная, д.&nbsp;12, к. В, Банк
+России</div>
+<div class="footer_phones">
+<div class="footer_phone"><a class="footer_phone_val" href="tel:300">300</a><span>(круглосуточно, бесплатно для&nbsp;звонков с&nbsp;мобильных телефонов)</span></div>
+<div class="footer_phone"><a class="footer_phone_val" href="tel:88003003000">8&nbsp;800 300-30-00</a><span>(круглосуточно, бесплатно для&nbsp;звонков из&nbsp;регионов России)</span></div>
+<div class="footer_phone"><a class="footer_phone_val" href="tel:+74993003000">+7&nbsp;499 300-30-00</a><span>(круглосуточно, в&nbsp;соответствии с&nbsp;тарифами вашего оператора)</span></div>
+
+</div>
+</div>
+<div class="footer_main_block">
+<div class="footer_left-menu">
+<div class="footer_left-menu_item"><a href="/lk_uio/">Личный кабинет участника информационного обмена</a></div>
+<div class="footer_left-menu_item"><a href="/about_br/irp/">Отношения с&nbsp;инвесторами</a></div>
+<div class="footer_left-menu_item"><a href="/rbr/list_inside/">Перечень инсайдерской информации Банка России</a></div>
+<div class="footer_left-menu_item"><a href="/analytics/na_vr/">Официальное опубликование нормативных актов Банка России</a></div>
+<div class="footer_left-menu_item"><a href="/project_na/">Проекты нормативных актов Банка России</a></div>
+<div class="footer_left-menu_item"><a href="/other/holidays/">Перечень нерабочих праздничных дней и&nbsp;перенесенных выходных дней</a></div>
+</div>
+<div class="networks-circle footer_networks">
+<a class="networks-circle_item _vk" href="https://vk.com/cbr_official"></a>
+<a class="networks-circle_item _yt" href="https://www.youtube.com/user/BankofRussia"></a>
+<a class="networks-circle_item _tg" href="https://telegram.me/centralbank_russia" title="Telegram"></a>
+<a class="networks-circle_item _ydzen" href="https://dzen.ru/cbr" title="Яндекс Дзен"></a>
+<a class="networks-circle_item _ok" href="https://ok.ru/group/68858679787580" title="Одноклассники"></a>
+<a class="networks-circle_item _rt" href="https://rutube.ru/channel/23873201/" title="RUTUBE"></a>
+<a class="networks-circle_item _max" href="https://max.ru/cbr_official" title="Макс"></a>
+</div>
+</div>
+<div class="footer_menu">
+<div class="footer_menu_items">
+<div class="footer_menu_item"><a href="/about/">О&nbsp;сайте</a></div>
+<div class="footer_menu_item"><a href="/contacts/">Контакты</a></div>
+<div class="footer_menu_item"><a href="/about_br/anticor/">Противодействие коррупции</a></div>
+<div class="footer_menu_item"><a href="/development/">Технические ресурсы</a></div>
+</div>
+<a class="footer_menu_item _visually-impaired" href="#" title="Версия для слабовидящих">
+	<div class="footer_visually-impaired-icon"></div>
+	<div><span class="visually-impaired-on">Версия для&nbsp;слабовидящих</span><span class="visually-impaired-off">Обычная версия</span></div>
+</a>
+</div>
+
+            </div>
+        </div>
+        <div class="footer_bottom">
+            <div class="col-md-23 col-xl-23 offset-md-1 offset-xl-2 row footer_bottom-container">
+                <div class="footer_bottom_text col-md-11 col-xl-11">&#169; Банк России, 2000–2026.</div>
+<div class="footer_bottom_aic col-md-12 col-xl-11">Дизайн сайта — <a href="https://aic.ru" target="_blank"><img src="/common/images/icons/aic-logo.svg" /></a></div>
+
+            </div>
+        </div>
+    </div>
+</footer>
+
+    
+    
+
+        <div class="popup-cookies" data-popup-cookies>
+            <div class="popup-cookies_title">
+                На сайте Банка России используются файлы cookie
+            </div>
+            <div class="popup-cookies_subtitle">
+                Оставаясь на <a href="/">www.cbr.ru</a>, вы принимаете
+                <a href='/user_agreement/'>пользовательское соглашение</a>
+            </div>
+            <button class="btn _medium _blue " data-popup-cookies-btn>
+                Подтвердить
+            </button>
+        </div>
+
+    
+<!--[if IE 9]><script>$('body').addClass('ie9')</script><![endif]-->
+<script src="/Modules/Content/Scripts/PageInfo.js?v=v3116962712" type="text/javascript"></script>
+    <script type="text/javascript">
+        $(function () {
+            Content_PageInfo.init($('[data-page-feedback]'));
+        });
+    </script>
+
+
+
+</body>
+</html>
